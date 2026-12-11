@@ -22,7 +22,7 @@ from ._protocol import (
 )
 
 
-class TwoInference:
+class ToInference:
     """Synchronous client for on-demand and queued speech recognition."""
 
     def __init__(
@@ -189,7 +189,7 @@ class TwoInference:
             raise ProtocolError("Missing terminal SSE event")
 
 
-class AsyncTwoInference:
+class AsyncToInference:
     """Asynchronous client for on-demand and queued speech recognition."""
 
     def __init__(
