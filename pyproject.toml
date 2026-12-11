@@ -1,7 +1,7 @@
 [project]
 name = "2inference"
-version = "0.1.0"
-description = "Synchronous and asynchronous Python SDK for the 2inference speech API"
+version = "0.2.0"
+description = "Synchronous and asynchronous Python SDK for the 2inference API"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
