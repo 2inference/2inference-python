@@ -61,9 +61,9 @@ def payload(response: httpx2.Response) -> Payload:
 
 
 def settings(api_key: str | None, end_user_id: str | None) -> dict[str, str]:
-    key = api_key or os.getenv("TWOINFERENCE_API_KEY") or os.getenv("API_KEY")
+    key = api_key or os.getenv("TOINFERENCE_API_KEY") or os.getenv("API_KEY")
     if not key:
-        raise ValueError("Supply api_key or set TWOINFERENCE_API_KEY")
+        raise ValueError("Supply api_key or set TOINFERENCE_API_KEY")
     headers = {"Authorization": f"Bearer {key}"}
     if end_user_id is not None:
         headers["X-End-User-Id"] = end_user_id

@@ -14,12 +14,12 @@ After publication, install with `uv add 2inference` or `pip install 2inference`.
 
 ## Transcribe a recording
 
-Set `TWOINFERENCE_API_KEY` in your server environment or pass `api_key=` to the constructor. The SDK also accepts the existing `API_KEY` environment variable.
+Set `TOINFERENCE_API_KEY` in your server environment or pass `api_key=` to the constructor. The SDK also accepts the existing `API_KEY` environment variable.
 
 ```python
-from toinference import TwoInference
+from toinference import ToInference
 
-with TwoInference() as client:
+with ToInference() as client:
     result = client.transcribe("speech.wav", word_timestamps=True)
     print(result["text"])
     for word in result["words"]:
@@ -34,11 +34,11 @@ Files can be paths, bytes, or open binary file objects. The caller owns any file
 import asyncio
 from contextlib import aclosing
 
-from toinference import AsyncTwoInference
+from toinference import AsyncToInference
 
 
 async def main():
-    async with AsyncTwoInference() as client:
+    async with AsyncToInference() as client:
         stream = await client.transcribe("speech.wav", stream=True)
         async with aclosing(stream):
             async for event in stream:
@@ -57,9 +57,9 @@ The synchronous equivalent is `with closing(client.transcribe(file, stream=True)
 ## Queue and polling
 
 ```python
-from toinference import TwoInference
+from toinference import ToInference
 
-with TwoInference() as client:
+with ToInference() as client:
     ticket = client.enqueue("speech.wav")
     while True:
         job = client.job(ticket["request_id"], wait_seconds=30)

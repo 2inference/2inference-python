@@ -6,7 +6,7 @@ import unittest
 from contextlib import aclosing, closing, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from toinference import AsyncTwoInference, TwoInference
+from toinference import AsyncToInference, ToInference
 
 
 @contextmanager
@@ -44,7 +44,7 @@ class LiveStreamingTests(unittest.TestCase):
     def test_sync(self):
         with (
             gated_stream() as (url, ack),
-            TwoInference("test", base_url=url) as client,
+            ToInference("test", base_url=url) as client,
             closing(client.transcribe(b"audio", stream=True)) as events,
         ):
             self.assertEqual(next(events)["data"]["delta"], "first")
@@ -54,7 +54,7 @@ class LiveStreamingTests(unittest.TestCase):
     def test_async(self):
         async def consume(url, ack):
             async with (
-                AsyncTwoInference("test", base_url=url) as client,
+                AsyncToInference("test", base_url=url) as client,
                 aclosing(await client.transcribe(b"audio", stream=True)) as events,
             ):
                 self.assertEqual((await anext(events))["data"]["delta"], "first")

@@ -11,7 +11,7 @@ from uuid import UUID
 
 import httpx2
 
-from toinference import APIError, AsyncTwoInference, ProtocolError, TwoInference
+from toinference import APIError, AsyncToInference, ProtocolError, ToInference
 
 ID = UUID("00112233-4455-4677-8899-aabbccddeeff")
 TICKET = {"request_id": str(ID), "status": "queued", "billing_tier": "queue"}
@@ -83,7 +83,7 @@ def verify_events(case, events):
 
 class SyncTests(unittest.TestCase):
     def test_api(self):
-        with TwoInference(**kwargs()) as client, tempfile.TemporaryDirectory() as tmp:
+        with ToInference(**kwargs()) as client, tempfile.TemporaryDirectory() as tmp:
             file = Path(tmp, "sample.wav")
             file.write_bytes(b"wave")
             self.assertTrue(client.health())
@@ -115,7 +115,7 @@ class SyncTests(unittest.TestCase):
             {"code": "period_limit", "message": "limit"},
             {"error": {"code": "period_limit", "message": "limit"}},
         ]:
-            with TwoInference(
+            with ToInference(
                 **kwargs(
                     lambda _, body=body: httpx2.Response(
                         429, json=body, headers={"X-Request-Id": str(ID)}
@@ -139,11 +139,11 @@ class SyncTests(unittest.TestCase):
             "event: delta\ndata: {broken}\n\n",
         ):
             with (
-                TwoInference(**kwargs(lambda _, wire=wire: sse(wire))) as client,
+                ToInference(**kwargs(lambda _, wire=wire: sse(wire))) as client,
                 self.assertRaises(ProtocolError),
             ):
                 list(client.transcribe(b"wave", stream=True))
-        with TwoInference(
+        with ToInference(
             **kwargs(lambda _: sse('event: error\ndata: {"code":"invalid_audio"}\n\n'))
         ) as client:
             self.assertEqual(
@@ -152,10 +152,10 @@ class SyncTests(unittest.TestCase):
 
     def test_credentials(self):
         with patch.dict("os.environ", {}, clear=True), self.assertRaises(ValueError):
-            TwoInference()
+            ToInference()
         with (
-            patch.dict("os.environ", {"TWOINFERENCE_API_KEY": "test"}, clear=True),
-            TwoInference(
+            patch.dict("os.environ", {"TOINFERENCE_API_KEY": "test"}, clear=True),
+            ToInference(
                 end_user_id="reseller-user", transport=httpx2.MockTransport(service)
             ) as client,
         ):
@@ -164,7 +164,7 @@ class SyncTests(unittest.TestCase):
 
 class AsyncTests(unittest.IsolatedAsyncioTestCase):
     async def test_api(self):
-        async with AsyncTwoInference(**kwargs()) as client:
+        async with AsyncToInference(**kwargs()) as client:
             health, ticket = await asyncio.gather(
                 client.health(), client.enqueue(b"wave")
             )
@@ -192,13 +192,13 @@ class AsyncTests(unittest.IsolatedAsyncioTestCase):
             )
 
     async def test_http_and_stream_errors(self):
-        async with AsyncTwoInference(
+        async with AsyncToInference(
             **kwargs(lambda _: httpx2.Response(503, json={"code": "busy"}))
         ) as client:
             with self.assertRaises(APIError) as error:
                 await client.health()
             self.assertEqual(error.exception.code, "busy")
-        async with AsyncTwoInference(
+        async with AsyncToInference(
             **kwargs(lambda _: sse(": no terminal event\n\n"))
         ) as client:
             with self.assertRaises(ProtocolError):
