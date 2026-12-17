@@ -4,13 +4,11 @@ Use the 2inference API from synchronous or asynchronous Python 3.11+ application
 
 ## Install
 
-While the first PyPI release is pending, install from GitHub:
-
 ```sh
-uv add "2inference @ git+https://github.com/2inference/2inference-python.git@main"
+uv add 2inference
 ```
 
-After publication, install with `uv add 2inference` or `pip install 2inference`. Import the package as `toinference`.
+With pip, run `python -m pip install 2inference`. Import the package as `toinference`.
 
 ## Resources
 
@@ -106,4 +104,4 @@ uv build --no-sources
 
 Open a pull request from a feature branch into `main`. GitHub Actions tests the clients, builds the wheel and source distribution, and checks that both can be installed. For a new release, bump the version in `pyproject.toml` and run `uv lock` in the feature branch.
 
-After PyPI approves the organization, configure its Trusted Publisher for project `2inference`, owner `2inference`, repository `2inference-python`, workflow `release.yml`, and GitHub environment `pypi`. Set the GitHub **repository variable** `PYPI_PUBLISH_ENABLED=true`. Pushes to `main` then publish the tested build via OIDC. To publish the first version already on `main`, select **Run workflow** on that branch. The workflow retains build artifacts while publishing is disabled.
+To publish via OIDC, configure a PyPI Trusted Publisher for project `2inference`, GitHub owner `2inference`, repository `2inference-python`, workflow `release.yml`, and GitHub environment `pypi`. Set the GitHub **repository variable** `PYPI_PUBLISH_ENABLED=true`. Pushes to `main` then publish the tested build. To publish a version already on `main`, select **Run workflow** on that branch. The workflow retains build artifacts while publishing is disabled.
